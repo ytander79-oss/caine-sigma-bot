@@ -1,10 +1,9 @@
 import random
+import os
 from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, filters, ContextTypes
-from telegram.request import HTTPXRequest
 
-BOT_TOKEN = ""
-PROXY_URL = "socks5://72.49.49.11:31034"
+BOT_TOKEN = os.environ.get("BOT_TOKEN")
 
 WORDS = [
     "пиздюк", "хуесос", "еблан", "пидор", "нахуйник",
@@ -80,16 +79,9 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         state["threshold"] = random.randint(3, 10)
 
 def main():
-    request = HTTPXRequest(
-        proxy=PROXY_URL,
-        httpx_kwargs={"verify": False}
-    )
-
     app = (
         ApplicationBuilder()
         .token(BOT_TOKEN)
-        .request(request)
-        .get_updates_request(request)
         .build()
     )
 
